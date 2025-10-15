@@ -1,0 +1,48 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyd
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# Distributions
+dist/
+build/
+*.whl
+*.egg
+
+# Virtual environment
+venv/
+.venv/
+env/
+.env/
+
+# Editor/IDE files
+.idea/             # IntelliJ IDEA
+.vscode/           # Visual Studio Code
+*.iml              # IntelliJ IDEA
+*.swp              *.swo  # Vim swap files
+
+# Operating System files
+.DS_Store          # macOS
+Thumbs.db          # Windows
+ehthumbs.db        # Windows
+.Spotlight-V100    # macOS
+.Trashes           # macOS
+
+# Logs
+*.log
+
+# FastAPI / Uvicorn specific
+.uvicorn/
+
+# Ollama specific cache/data (if any is generated in the project dir)
+# Adjust if Ollama stores its data directly in the project.
+# Usually, Ollama's data is outside the project.
+
+# Docling cache (from document_processor.py)
+.docling_cache/
+.chroma_db/
+.cache/
+.documents/

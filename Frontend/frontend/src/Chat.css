@@ -1,0 +1,124 @@
+/* Chat.css - Exemplo básico para garantir visibilidade */
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh; /* Ajuste conforme necessário */
+    width: 80%; /* Ajuste conforme necessário */
+    max-width: 800px;
+    margin: 0 auto;
+    border: 1px solid #ccc;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.chat-box {
+    flex-grow: 1; /* Faz a caixa de chat ocupar o espaço disponível */
+    overflow-y: auto;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    background-color: #f9f9f9;
+    overflow-x: hidden; /* Adicionado para ocultar scroll horizontal do chat-box */
+}
+
+.chat-input-area {
+    display: flex; /* Garante que input e button fiquem lado a lado */
+    padding: 10px;
+    background-color: #fff;
+    border-top: 1px solid #eee;
+}
+
+.chat-input-area input {
+    flex-grow: 1; /* Faz o input ocupar o máximo de espaço */
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-right: 10px; /* Espaço entre input e button */
+    font-size: 1em;
+}
+
+.chat-input-area button {
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+.chat-input-area button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+/* Estilos para as mensagens */
+.message {
+    margin-bottom: 8px;
+    padding: 6px 10px;
+    border-radius: 5px;
+    max-width: 70%; /* Mantenha o max-width para o contêiner da mensagem */
+}
+
+.message.user {
+    background-color: #e0f7fa;
+    align-self: flex-end; /* Alinha à direita */
+    margin-left: auto;
+}
+
+.message.system {
+    background-color: #f0f0f0;
+    color: #555;
+    font-style: italic;
+    /* Adicione estas para garantir que mensagens de sistema não transbordem */
+    word-break: break-word; 
+    white-space: pre-wrap; /* Se você espera quebra de linha em mensagens de sistema */
+}
+
+.message.error {
+    background-color: #ffcccc;
+    color: #c00;
+    font-weight: bold;
+    /* Adicione estas para garantir que mensagens de erro não transbordem */
+    word-break: break-word;
+    white-space: pre-wrap; /* Se você espera quebra de linha em mensagens de erro */
+}
+
+.message.rag_response {
+    background-color: #e6ffe6;
+    border-left: 3px solid #4CAF50;
+    padding: 10px;
+    /* REMOVA white-space e word-wrap daqui, eles serão aplicados ao <pre> */
+}
+
+/* ESTILO CHAVE PARA A TAG <pre> DENTRO DE .rag_response */
+.message.rag_response pre {
+    white-space: pre-wrap;   /* Permite quebra de linha normal */
+    word-break: break-word;  /* Força a quebra de palavras longas */
+    margin: 0;               /* Remove margens padrão da tag <pre> */
+    padding: 0;              /* Remove padding padrão da tag <pre> */
+    font-family: inherit;    /* Usa a fonte padrão do corpo para melhor integração */
+    /* max-width: 100%; */   /* Opcional, mas geralmente boa prática */
+}
+
+/* Status */
+.chat-status {
+    padding: 10px;
+    background-color: #f0f0f0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9em;
+}
+
+.status-connected {
+    color: green;
+    font-weight: bold;
+}
+
+.status-disconnected {
+    color: red;
+    font-weight: bold;
+}
+
+.status-processing {
+    color: orange;
+    font-style: italic;
+}
